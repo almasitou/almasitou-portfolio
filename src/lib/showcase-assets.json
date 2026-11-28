@@ -617,16 +617,18 @@
   },
   "rrs-recognition-exceptions": {
     "src": "/showcase/rrs-recognition-exceptions.webp",
-    "width": 2400,
-    "height": 1700,
-    "cropAspectRatio": "16 / 9",
-    "kind": "artwork"
+    "width": 4800,
+    "height": 4800,
+    "cropAspectRatio": "3 / 2",
+    "kind": "artwork",
+    "srcSet": "/showcase/rrs-recognition-exceptions-480.webp 480w, /showcase/rrs-recognition-exceptions-960.webp 960w, /showcase/rrs-recognition-exceptions-1920.webp 1920w, /showcase/rrs-recognition-exceptions.webp 4800w"
   },
   "rrs-empty-tray": {
     "src": "/showcase/rrs-empty-tray.webp",
-    "width": 2400,
-    "height": 1700,
-    "kind": "artwork"
+    "width": 4800,
+    "height": 4800,
+    "kind": "artwork",
+    "srcSet": "/showcase/rrs-empty-tray-480.webp 480w, /showcase/rrs-empty-tray-960.webp 960w, /showcase/rrs-empty-tray-1920.webp 1920w, /showcase/rrs-empty-tray.webp 4800w"
   },
   "rrs-age-check": {
     "src": "/showcase/rrs-age-check.webp",

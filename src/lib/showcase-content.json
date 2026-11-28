@@ -184,12 +184,12 @@
       "sections": [
         {
           "ru": {
-            "title": "От подноса до оплаты",
-            "body": "Гость ставит поднос и одним касанием запускает распознавание. Терминал собирает заказ из найденных блюд. Гость сверяет позиции и итоговую сумму, при необходимости уточняет блюдо и оплачивает заказ."
+            "title": "Как помочь гостю пройти от подноса до оплаты",
+            "body": "В ресторане гость набирает еду и подходит к кассе. Кассир вносит блюда в чек, называет сумму и принимает оплату. Я предположил, что знакомый порядок поможет гостю разобраться с терминалом с первого раза. Гость ставит поднос под камеру, запускает распознавание, сверяет блюда и сумму на экране и оплачивает заказ."
           },
           "en": {
-            "title": "From tray to payment",
-            "body": "The guest places the tray and starts recognition with a tap. The kiosk builds the order from the dishes it recognizes. The guest checks the items and total, confirms any uncertain dishes, and pays."
+            "title": "Helping guests get from tray to payment",
+            "body": "At a restaurant, guests fill their trays and go to the till. The cashier rings up the dishes, gives the total and takes payment. I expected that keeping this sequence would help first-time guests use the kiosk. They place the tray under the camera, start the scan, check the dishes and total, and pay."
           },
           "images": [
             {
@@ -206,21 +206,21 @@
         },
         {
           "ru": {
-            "title": "Ошибки распознавания",
-            "body": "Если тарелки перекрывают друг друга, терминал отмечает проблемные зоны на снимке и просит раздвинуть тарелки перед повторным сканированием. Если камера не распознаёт блюдо, гость выбирает подходящий вариант или находит его в меню."
+            "title": "Как помочь гостю уточнить блюдо?",
+            "body": "Я предположил, что по снимку с камеры гость поймёт, какое блюдо нужно уточнить, и сможет обойтись без кассира. Рядом со снимком я разместил варианты ИИ. Если нужного блюда среди них нет, его можно найти вручную по названию."
           },
           "en": {
-            "title": "Dish recognition errors",
-            "body": "When plates overlap, the kiosk highlights the problem areas in the photo and asks the guest to separate the plates before scanning again. If the camera can’t identify a dish, the guest can pick a suggested match or find it in the menu."
+            "title": "How can guests identify a dish the camera missed?",
+            "body": "I expected a photo from the camera to help guests see which dish needed their attention and resolve it themselves. I placed suggested matches beside the photo and added a search by name in case none fit."
           },
           "images": [
             {
               "asset": "rrs-recognition-exceptions",
               "ru": {
-                "title": "Неопознанное блюдо и перекрытие тарелок"
+                "title": "Снимок блюда и варианты для выбора"
               },
               "en": {
-                "title": "Unrecognized dish and overlapping plates"
+                "title": "Photo of the dish alongside suggested matches"
               }
             }
           ],
@@ -229,21 +229,21 @@
         },
         {
           "ru": {
-            "title": "Пустой поднос",
-            "body": "Если на подносе нет блюд, терминал сообщает об этом и предлагает повторить распознавание или отменить заказ."
+            "title": "Какие тарелки нужно раздвинуть?",
+            "body": "Если одна тарелка закрывает другую, терминал показывает снимок подноса и отмечает место перекрытия. Я предположил, что так гость быстрее поймёт, какие тарелки раздвинуть перед повторным сканированием. Если поднос пуст, терминал предлагает поставить на него еду и повторить сканирование."
           },
           "en": {
-            "title": "Empty tray",
-            "body": "When no dishes are detected, the kiosk tells the guest the tray is empty and offers to scan again or cancel the order."
+            "title": "Which plates need to move?",
+            "body": "When one plate obscures another, the kiosk shows a photo of the tray and marks where the plates overlap. I expected this cue to help guests spot which plates to move apart more quickly before scanning again. If the tray is empty, the kiosk prompts them to add food and scan again."
           },
           "images": [
             {
               "asset": "rrs-empty-tray",
               "ru": {
-                "title": "Сообщение о пустом подносе"
+                "title": "Снимок подноса с отметками перекрытия и сообщение о пустом подносе"
               },
               "en": {
-                "title": "Empty tray message"
+                "title": "Tray photo with the overlap highlighted and the empty-tray message"
               }
             }
           ],
@@ -251,12 +251,12 @@
         },
         {
           "ru": {
-            "title": "Проверка возраста при покупке алкоголя",
-            "body": "Терминал блокирует покупку алкоголя и предлагает вызвать администратора. Администратор разблокирует позицию после подтверждения, что гость совершеннолетний."
+            "title": "Как объяснить паузу при покупке алкоголя?",
+            "body": "Гость уже готов платить, но для покупки алкоголя требуется проверка возраста. Я предположил, что он поймёт, как продолжить, если экран объяснит причину паузы и предложит вызвать администратора. После проверки администратор разблокирует позицию, и гость сможет оплатить заказ."
           },
           "en": {
-            "title": "Age verification for alcohol purchases",
-            "body": "The kiosk blocks the alcohol purchase and prompts the guest to call a staff member. Staff can unlock the item after verifying the guest’s age."
+            "title": "How can guests tell why an alcohol purchase is on hold?",
+            "body": "Guests are ready to pay when an alcohol purchase triggers an age check. I expected them to know what to do next if the screen explained the hold and prompted them to call a staff member. After checking the guest’s age, the staff member unlocks the item so payment can proceed."
           },
           "images": [
             {
@@ -274,12 +274,12 @@
         },
         {
           "ru": {
-            "title": "Подсказка и подтверждение оплаты",
-            "body": "На шаге оплаты интерфейс показывает, куда приложить карту. После операции отдельное состояние подтверждает, что заказ оплачен."
+            "title": "Как гость поймёт, что заказ оплачен?",
+            "body": "Перед оплатой гостю нужно понять, куда приложить карту. Сразу после — прошёл ли платёж и можно ли забрать поднос. Я предположил, что подсказка укажет на считыватель, а отдельный экран с подтверждением снимет сомнения в момент, когда гость готов отойти от кассы."
           },
           "en": {
-            "title": "Payment guidance and confirmation",
-            "body": "The payment screen shows where to tap the card. A separate confirmation makes it clear when the order has been paid for."
+            "title": "How will guests know they’ve paid?",
+            "body": "Before paying, guests need to know where to tap their card. A moment later, they need to know whether the payment went through and they can take their tray. I expected a prompt pointing to the reader and a separate payment confirmation to answer each question at the moment it arises."
           },
           "images": [
             {

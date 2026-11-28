@@ -44,6 +44,7 @@ const COPY = {
 const APPROACH_ICONS = [ScanSearch, Paintbrush, Blocks];
 
 const COLUMN_WIDTHS = [520, 444];
+const OLDER_PROJECTS = ['bao', 'merchant', 'b2c'];
 const TOTAL_COLUMN_WIDTH = COLUMN_WIDTHS[0] + COLUMN_WIDTHS[1];
 const COVER_HEIGHTS = { rrs: 354, avrora: 245, merchant: 270, b2c: 315, skibo: 372, bao: 342, 'qalan-english': 525 };
 
@@ -173,12 +174,13 @@ function ProfileDetails({ copy, profile }) {
 
 function Gallery({ copy, lang, projects, profile }) {
   const columns = COLUMN_WIDTHS.map(() => ({ previousCovers: 0, previousCards: 0 }));
+  const orderedProjects = [...projects].sort((a, b) => OLDER_PROJECTS.indexOf(a.slug) - OLDER_PROJECTS.indexOf(b.slug));
 
   return (
     <section className="od-home-gallery" id="work" aria-labelledby="od-home-work-title" tabIndex={0}>
       <h2 id="od-home-work-title" className="sr-only">{copy.work}</h2>
       <HomeCoverGallery>
-        {projects.map((project, index) => {
+        {orderedProjects.map((project, index) => {
           const column = index % columns.length;
           const isKaspi = project.slug === 'kaspi';
           const coverHeight = isKaspi ? Math.round(COLUMN_WIDTHS[column] * .83) : (COVER_HEIGHTS[project.slug] ?? 320);

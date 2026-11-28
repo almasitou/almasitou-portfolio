@@ -90,6 +90,10 @@ export default function CaseScreens({ sections = [], lang, opening = false }) {
 
                   const imageContent = framed ? (
                     <CaseDevice screen={screen} sizes={sizes} />
+                  ) : screen.srcSet ? (
+                    <img src={screen.src} srcSet={screen.srcSet} sizes={`auto, ${sizes}`}
+                      width={screen.width} height={screen.height} alt={screen.title} loading="lazy" decoding="async"
+                      style={screen.cropAspectRatio ? { aspectRatio: screen.cropAspectRatio, objectFit: 'cover' } : undefined} />
                   ) : (
                     <Image src={screen.src} width={screen.width} height={screen.height} alt=""
                       unoptimized sizes={sizes}
