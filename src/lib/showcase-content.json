@@ -134,62 +134,62 @@
     {
       "slug": "rrs",
       "ru": {
-        "headline": "С 45–60 до\n10–15 секунд на кассе",
-        "problem": "В обеденный пик кассир вручную вводил блюда с каждого подноса. Чем дольше занимал ввод, тем медленнее двигалась очередь.",
-        "contribution": "Спроектировал сенсорный сценарий терминала: запуск распознавания, проверку заказа, исправление ошибок и оплату.",
-        "tradeoff": "В основной сценарий поставил распознавание камерой. Перед оплатой оставил явную проверку заказа, а уточнение блюда и ручной поиск сделал доступными только там, где они нужны. Так обычный заказ остаётся коротким, а нестандартный можно довести до оплаты.",
-        "outcome": "По данным проекта, зарплата одного кассира составляла 3 000–4 000 €, а подписка на терминал стоила 1 000 €.",
+        "headline": "Как сократить время на кассе до 10–15 секунд",
+        "problem": "Кассир вручную добавлял каждое блюдо в чек. На один заказ уходило 45–60 секунд. Моя задача — ускорить оплату так, чтобы гостю не пришлось искать в меню каждое блюдо на подносе.",
+        "contribution": "Единственный дизайнер в команде",
+        "tradeoff": "Я оставил один шаг между сканированием и оплатой. Гость видит весь чек, может исправить одно блюдо и сразу оплатить заказ. Подтверждать каждую позицию отдельно не нужно.",
+        "outcome": "Диапазоны показывают время оформления заказа по данным проекта. На него влияют распознавание блюд, работа интерфейса и обработка платежа. Отдельного замера эффекта дизайна у меня нет.",
         "name": "Retail Robotics Solutions",
         "tag": "FoodTech · AI-терминал",
-        "intro": "Касса самообслуживания для ресторанов. Распознавание блюд камерой ускоряет оформление заказов в обеденный пик.",
+        "intro": "Камера распознаёт обед на подносе. Я спроектировал то, что происходит дальше — от проверки чека до оплаты, включая ситуации, когда камера ошибается.",
         "role": "Senior Product Designer",
         "stage": "AI-терминал самообслуживания",
         "audience": "Гости ресторанов",
-        "difficulty": "На кассе мало времени на подсказки. Гость должен справиться с первого раза, в том числе если камера пропустила блюдо или 2 тарелки перекрыли друг друга.",
+        "difficulty": "Коллеги у терминалов передавали мне обратную связь. Основные замечания касались технических сбоев в панели администратора. Рестораны просили добавить сканер QR-кодов и штрихкодов. Для гостевого интерфейса я разбирал отдельный вопрос — где заканчиваются возможности камеры.",
         "metrics": [
           [
-            "10–15 сек.",
-            "на оформление заказа на терминале"
+            "45–60 сек.",
+            "Кассир вводит блюда вручную"
           ],
           [
-            "В 3–4 раза",
-            "подписка дешевле зарплаты одного кассира"
+            "10–15 сек.",
+            "Камера распознаёт блюда"
           ]
         ]
       },
       "en": {
         "name": "Retail Robotics Solutions",
         "tag": "FoodTech · AI self-checkout",
-        "headline": "From 45–60 to\n10–15 seconds at checkout",
-        "intro": "A restaurant self-checkout kiosk that recognizes dishes and speeds up checkout during the lunch rush.",
-        "problem": "At the lunch rush, cashiers entered each dish from every tray by hand. The longer entry took, the slower the line moved.",
-        "contribution": "I designed the kiosk flow for touch, from starting recognition to reviewing the order, recovering from errors, and paying.",
-        "tradeoff": "I made camera recognition the default and kept an explicit review before payment. Dish clarification and manual search appear where guests need them. The usual path stays short, and exceptions can still reach payment.",
-        "outcome": "Project figures put one cashier’s salary at €3,000–€4,000 and the kiosk subscription at €1,000.",
+        "headline": "Getting checkout down to 10–15 seconds",
+        "intro": "A camera recognises the food on a tray. I designed what happens next, from checking the bill to paying, including what happens when the camera gets it wrong.",
+        "problem": "The cashier entered every dish by hand. Each order took 45–60 seconds. My task was to speed up checkout without making guests look up every dish on their tray.",
+        "contribution": "Only designer on the team",
+        "tradeoff": "I kept one step between scanning and payment. Guests see the full bill, can fix one dish and pay on the same screen. They can skip confirming each item separately.",
+        "outcome": "The ranges show the project’s reported checkout times. They reflect dish recognition, interface design and payment processing together. The effect of the interface alone was not measured separately.",
         "role": "Senior Product Designer",
         "stage": "AI self-checkout kiosk",
         "audience": "Restaurant guests",
-        "difficulty": "Guests have little time for instructions and need to get through checkout on their first try, including when the camera misses a dish or plates overlap.",
+        "difficulty": "Colleagues at the kiosks shared feedback with me. Most reports involved technical issues in the admin panel. Restaurants also requested QR and barcode scanners. For the guest experience, I focused on where the camera needed help.",
         "metrics": [
           [
-            "10–15 sec",
-            "to check out at the kiosk"
+            "45–60 sec",
+            "Manual entry by cashier"
           ],
           [
-            "3–4× lower",
-            "subscription cost compared with one cashier’s salary"
+            "10–15 sec",
+            "Camera recognition"
           ]
         ]
       },
       "sections": [
         {
           "ru": {
-            "title": "Как помочь гостю пройти от подноса до оплаты",
-            "body": "В ресторане гость набирает еду и подходит к кассе. Кассир вносит блюда в чек, называет сумму и принимает оплату. Я предположил, что знакомый порядок поможет гостю разобраться с терминалом с первого раза. Гость ставит поднос под камеру, запускает распознавание, сверяет блюда и сумму на экране и оплачивает заказ."
+            "title": "Порции и сумма на одном экране",
+            "body": "Кассир может уточнить размер порции вслух. На терминале я поставил выбор половины или целой порции прямо под фотографией блюда. Там же гость может убрать лишнюю позицию и сверить итоговую сумму."
           },
           "en": {
-            "title": "Helping guests get from tray to payment",
-            "body": "At a restaurant, guests fill their trays and go to the till. The cashier rings up the dishes, gives the total and takes payment. I expected that keeping this sequence would help first-time guests use the kiosk. They place the tray under the camera, start the scan, check the dishes and total, and pay."
+            "title": "Reviewing the bill on one screen",
+            "body": "A cashier can ask about portion size. On the kiosk, I put half and full portions directly under the photo of each dish. Guests can also remove an extra item and check the total on the same screen."
           },
           "images": [
             {
@@ -206,35 +206,43 @@
         },
         {
           "ru": {
-            "title": "Как помочь гостю уточнить блюдо?",
-            "body": "Я предположил, что по снимку с камеры гость поймёт, какое блюдо нужно уточнить, и сможет обойтись без кассира. Рядом со снимком я разместил варианты ИИ. Если нужного блюда среди них нет, его можно найти вручную по названию."
+            "title": "Камера видит суп, но какой именно?",
+            "body": "Сио-рамен и мисо-рамен на фото легко перепутать. Если сразу открыть меню, гостю придётся искать суп среди всех блюд ресторана. Я показал несколько похожих блюд рядом со снимком. Если ни одно не подходит, можно открыть поиск."
           },
           "en": {
-            "title": "How can guests identify a dish the camera missed?",
-            "body": "I expected a photo from the camera to help guests see which dish needed their attention and resolve it themselves. I placed suggested matches beside the photo and added a search by name in case none fit."
+            "title": "The camera sees soup. Which one?",
+            "body": "Shio and miso ramen can look alike. Opening the full menu first would force guests to look through the restaurant’s entire selection. I placed a few likely matches beside the photo and kept search available if none of them fit."
           },
           "images": [
             {
-              "asset": "rrs-recognition-exceptions",
+              "asset": "rrs-soup-options",
               "ru": {
-                "title": "Снимок блюда и варианты для выбора"
+                "title": "Снимок супа и три предложенных блюда"
               },
               "en": {
-                "title": "Photo of the dish alongside suggested matches"
+                "title": "The bowl of soup and three suggested matches"
+              }
+            },
+            {
+              "asset": "rrs-soup-search",
+              "ru": {
+                "title": "Снимок того же супа рядом с поиском по меню"
+              },
+              "en": {
+                "title": "The same bowl of soup beside the full menu search"
               }
             }
           ],
-          "composition": "joined",
-          "mediaFirst": true
+          "composition": "dish"
         },
         {
           "ru": {
-            "title": "Какие тарелки нужно раздвинуть?",
-            "body": "Если одна тарелка закрывает другую, терминал показывает снимок подноса и отмечает место перекрытия. Я предположил, что так гость быстрее поймёт, какие тарелки раздвинуть перед повторным сканированием. Если поднос пуст, терминал предлагает поставить на него еду и повторить сканирование."
+            "title": "Когда нужно поправить поднос",
+            "body": "Если хлеб закрывает гарнир, повторное сканирование даст тот же результат. Я выделил на снимке подноса участки, где блюда перекрывают друг друга. Так гость видит, что передвинуть перед следующей попыткой."
           },
           "en": {
-            "title": "Which plates need to move?",
-            "body": "When one plate obscures another, the kiosk shows a photo of the tray and marks where the plates overlap. I expected this cue to help guests spot which plates to move apart more quickly before scanning again. If the tray is empty, the kiosk prompts them to add food and scan again."
+            "title": "When the guest needs to move an item",
+            "body": "If bread covers a side dish, the camera needs a clearer view before the guest can identify it. I marked the overlap on the tray photo and offered a rescan. An empty tray gets its own prompt."
           },
           "images": [
             {
@@ -251,12 +259,12 @@
         },
         {
           "ru": {
-            "title": "Как объяснить паузу при покупке алкоголя?",
-            "body": "Гость уже готов платить, но для покупки алкоголя требуется проверка возраста. Я предположил, что он поймёт, как продолжить, если экран объяснит причину паузы и предложит вызвать администратора. После проверки администратор разблокирует позицию, и гость сможет оплатить заказ."
+            "title": "Когда нужен сотрудник",
+            "body": "Возраст покупателя нельзя подтвердить по снимку подноса. Я выделил в заказе позицию с алкоголем и рядом с объяснением добавил вызов администратора. После проверки сотрудник разблокирует позицию, и гость продолжит оплату."
           },
           "en": {
-            "title": "How can guests tell why an alcohol purchase is on hold?",
-            "body": "Guests are ready to pay when an alcohol purchase triggers an age check. I expected them to know what to do next if the screen explained the hold and prompted them to call a staff member. After checking the guest’s age, the staff member unlocks the item so payment can proceed."
+            "title": "When a staff member needs to step in",
+            "body": "A tray photo cannot verify a guest’s age. I highlighted the alcoholic drink in the order and placed the call button next to the explanation. A staff member can unlock the item after checking ID."
           },
           "images": [
             {
@@ -269,17 +277,16 @@
               }
             }
           ],
-          "composition": "stacked",
-          "mediaFirst": true
+          "composition": "stacked"
         },
         {
           "ru": {
-            "title": "Как гость поймёт, что заказ оплачен?",
-            "body": "Перед оплатой гостю нужно понять, куда приложить карту. Сразу после — прошёл ли платёж и можно ли забрать поднос. Я предположил, что подсказка укажет на считыватель, а отдельный экран с подтверждением снимет сомнения в момент, когда гость готов отойти от кассы."
+            "title": "Когда можно забрать поднос",
+            "body": "Приложить карту и успешно оплатить заказ — два разных события. Я разделил подсказку у считывателя и подтверждение оплаты. Если платёж отклонён, гость может повторить попытку или вернуться к заказу."
           },
           "en": {
-            "title": "How will guests know they’ve paid?",
-            "body": "Before paying, guests need to know where to tap their card. A moment later, they need to know whether the payment went through and they can take their tray. I expected a prompt pointing to the reader and a separate payment confirmation to answer each question at the moment it arises."
+            "title": "When is it safe to leave?",
+            "body": "Tapping a card and completing a payment are two different events. I separated the prompt to use the reader from the confirmation. If payment fails, guests can try again or return to the order."
           },
           "images": [
             {
@@ -302,50 +309,50 @@
     {
       "slug": "avrora",
       "ru": {
-        "headline": "ERP для производства, закупок и склада",
-        "problem": "План выпуска вели в Excel, задачи — в Trello, согласования — в почте и WhatsApp. Чтобы сверить производственный план с потребностью в сырье и наличием запасов, сотрудники собирали данные из нескольких источников.",
-        "contribution": "Спроектировал основные модули ERP и руководил работой 3 дизайнеров. Вместе с командой наблюдал за работой на заводе и проверял ключевые сценарии с директором.",
-        "tradeoff": "Связал план выпуска с потребностью в сырье и складскими остатками. У каждого отдела остался свой рабочий раздел с доступом к этим данным.",
-        "outcome": "В одной ERP объединили работу с заказами, планирование выпуска, управление сырьём и контроль запасов. Доступ к модулям и действиям настраивается по ролям.",
+        "headline": "Как связать план выпуска с запасами на складе",
+        "problem": "План выпуска вели в Excel, задачи ставили в Trello, а изменения согласовывали по почте и в WhatsApp. Чтобы понять, что заказать, закупщику приходилось собирать данные из разных источников и сверять их со складом.",
+        "contribution": "Я проектировал основные модули ERP и руководил тремя дизайнерами. Распределял задачи между дизайнерами и проводил ревью, чтобы в разных разделах действовали одни и те же правила.",
+        "tradeoff": "Если сгруппировать всё по продуктам, закупщику придётся искать одно и то же сырьё в разных заказах. Поэтому я оставил в плане две вкладки. Период и заявки у них общие, меняется группировка строк.",
+        "outcome": "Закупщик сравнивает потребность по всем заявкам с остатком на складе в одной строке. Если цифра вызывает вопрос, он раскрывает строку и проверяет связанные заявки.",
         "name": "Avrora Holdings",
         "tag": "Enterprise · ERP",
-        "intro": "Внутренняя система завода бытовой химии. В ней создают заказы, планируют выпуск, управляют сырьём и проверяют складские остатки.",
+        "intro": "Я спроектировал ERP для завода бытовой химии. В ней производство планирует выпуск, а закупки проверяют, хватит ли сырья на все заявки.",
         "role": "Product Designer",
         "stage": "Внутренняя ERP",
         "audience": "Производство, склад и закупки",
         "difficulty": "У цеха, закупок и склада разные задачи. План выпуска зависит от наличия сырья, а сверка запасов — от актуальности данных из 1С.",
         "research": {
           "title": "Что выяснили на заводе",
-          "body": "На заводе наблюдали за сотрудниками, проводили интервью и составили карту взаимодействий отделов. Проследили, как цех, закупки и склад сверяли план выпуска, потребность в сырье и остатки. Ключевые сценарии ERP проверили с директором предприятия."
+          "body": "На заводе мы наблюдали за работой сотрудников и проводили интервью. Затем составили карту взаимодействия отделов и проследили, как из плана выпуска получают список сырья для закупки."
         }
       },
       "en": {
         "name": "Avrora Holdings",
         "tag": "Enterprise · ERP",
-        "headline": "An ERP for production, purchasing, and warehousing",
-        "intro": "An internal system for a household chemicals factory. Teams create orders, plan production, manage raw materials, and check stock levels.",
-        "problem": "Production plans lived in Excel, tasks in Trello, and approvals in email and WhatsApp. Staff had to pull data from several sources to check the production plan against material requirements and available stock.",
-        "contribution": "I designed the main ERP modules and led 3 designers. With the team, I observed work on site and reviewed key scenarios with the factory director.",
-        "tradeoff": "I linked the production plan to material requirements and stock levels. Each department could access that data from its own workspace.",
-        "outcome": "The ERP brought together order management, production planning, raw materials, and inventory. Access to modules and actions is configured by role.",
+        "headline": "Connecting production plans to warehouse stock",
+        "intro": "I designed an ERP for a household products factory. Production teams plan the next run and buyers check whether stock covers all orders.",
+        "problem": "Teams kept production plans in Excel, tracked tasks in Trello and approved changes by email and WhatsApp. To decide what to buy, purchasing staff had to piece the information together and check it with the warehouse.",
+        "contribution": "I designed the core ERP modules and led three designers. I assigned modules to the team and ran design reviews to keep interactions consistent across the ERP.",
+        "tradeoff": "Grouping everything by product would force buyers to hunt for the same material across multiple orders. I designed two tabs for the same period and set of orders. Each groups the rows differently.",
+        "outcome": "Buyers can compare total demand with stock on hand in one row. If a figure looks off, they can expand the row to check the orders behind it.",
         "role": "Product Designer",
         "stage": "Internal ERP",
         "audience": "Production, warehouse, and purchasing",
         "difficulty": "Production, purchasing, and warehouse teams have different jobs. The production plan depends on material availability, and stock checks depend on up-to-date data from 1C.",
         "research": {
           "title": "What we learned on the factory floor",
-          "body": "On site, we observed and interviewed staff and mapped handoffs between departments. We traced how production, purchasing, and warehouse teams reconciled production plans with material requirements and stock levels. We reviewed key ERP workflows with the factory director."
+          "body": "We observed staff on the factory floor and interviewed them. We mapped how the departments worked together and traced how a production plan became a purchasing list."
         }
       },
       "sections": [
         {
           "ru": {
-            "title": "Работа завода в одной ERP",
-            "body": "Менеджеры создают заказы и планируют выпуск, а начальники цехов следят за выполнением. Закупки сверяют потребность в сырье с запасами, склад проверяет остатки и резервы. Администраторы настраивают доступ к модулям по ролям."
+            "title": "План на неделю",
+            "body": "Менеджер видит заявки и объём выпуска на выбранный период. Начальник цеха следит за сроками и статусами работ."
           },
           "en": {
-            "title": "Factory operations in one ERP",
-            "body": "Managers create orders and plan production, while floor supervisors track progress. Buyers check material requirements against available stock, and warehouse teams check stock levels and reserved quantities. Administrators configure access to modules by role."
+            "title": "The weekly plan",
+            "body": "Managers see orders and planned quantities for the selected period. Supervisors track deadlines and progress."
           },
           "images": [
             {
@@ -389,12 +396,12 @@
         },
         {
           "ru": {
-            "title": "Управление сырьём",
-            "body": "Технолог проверяет потребность в сырье по каждому продукту и уточняет состав по спецификации. Закупщик сверяет потребность с доступным сырьём и связанными заявками."
+            "title": "Из чего складывается потребность",
+            "body": "Технолог сверяет состав продукта со спецификацией. Закупщик видит, каких компонентов хватает и для каких заявок они нужны."
           },
           "en": {
-            "title": "Raw material management",
-            "body": "Process engineers check how much material each product requires and refer to its bill of materials. Buyers compare those requirements with available quantities and related requests."
+            "title": "What drives demand",
+            "body": "Engineers check the product against its bill of materials. Buyers see which components are covered and which orders need them."
           },
           "images": [
             {
@@ -420,12 +427,12 @@
         },
         {
           "ru": {
-            "title": "Склад и остатки",
-            "body": "Складская команда видит остатки по городам, резерв и норму запаса. При сбое обмена с 1С предупреждение рядом с датой последнего обновления помогает понять, актуальны ли данные."
+            "title": "Остатки и резерв по городам",
+            "body": "В таблице склад видит запасы по городам, резерв и норму запаса. Предупреждение о сбое остаётся над рабочей областью и не закрывает строки отчёта."
           },
           "en": {
-            "title": "Warehouse and stock levels",
-            "body": "Warehouse staff can see stock by city, reserved quantities, and target stock levels. If syncing with 1C fails, a warning next to the last update tells staff the data may be out of date."
+            "title": "Stock and reservations by location",
+            "body": "Warehouse staff see stock by city, reservations and target levels. The sync warning sits above the report so it leaves the rows visible."
           },
           "images": [
             {
@@ -451,12 +458,12 @@
         },
         {
           "ru": {
-            "title": "Отдельный модуль для ролей",
-            "body": "Администратор настраивает роли и права доступа к ERP. В рабочих разделах сотрудники видят действия, доступные их роли."
+            "title": "Доступ к рабочим разделам",
+            "body": "Права на модули и действия я вынес в раздел ролей. Администратор настраивает доступ, а сотрудники видят в своих разделах доступные им действия."
           },
           "en": {
-            "title": "A dedicated module for roles",
-            "body": "Administrators configure roles and permissions in a dedicated module. Staff see the actions their role allows in their own workspaces."
+            "title": "Access to modules",
+            "body": "I grouped module and action permissions in a dedicated roles section. Administrators grant access and staff see the actions available to them."
           },
           "images": [
             {
