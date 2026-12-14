@@ -64,8 +64,7 @@ export default function AvroraStory({ project, lang }) {
       <section id="brief" className={s.brief}>
         <Panel label={t.nav[0]} title={t.question}>{project.problem}</Panel>
         <figure className={s.factory}>
-          <Image unoptimized src="/showcase/avrora-factory.webp" alt={t.factory} width={1536} height={1024} />
-          <figcaption>{t.credit}</figcaption>
+          <Image unoptimized src="/showcase/avrora-factory.webp" alt="" width={1536} height={1024} />
         </figure>
       </section>
       <section id="research">

@@ -1,0 +1,23 @@
+.block .title {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  font-weight: 560;
+  margin: 0 0 28px;
+  text-wrap: balance;
+}
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 5vw, 60px);
+}
+.title + .pair {
+  padding-top: 24px;
+  border-top: 1px solid #ffffff26;
+}
+.pair > div:first-child p { color: #c9c9d2; }
+.pair > div:only-child { grid-column: 1/-1; }
+.pair p { max-width: 62ch; }
+@media (max-width: 680px) {
+  .pair { grid-template-columns: minmax(0,1fr); }
+}

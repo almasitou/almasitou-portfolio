@@ -843,7 +843,7 @@
         {
           "ru": {
             "title": "Состав заказа рядом с оплатой",
-            "body": "Доставку и оплату можно пройти последовательно. На шаге выбора способа оплаты покупатель видит список товаров справа и может сверить заказ."
+            "body": "Доставку и оплату разделил на два шага. На экране оплаты покупатель сверяет состав корзины под способами оплаты, а итоговую сумму видит справа."
           },
           "en": {
             "title": "Order summary alongside payment",
@@ -1318,11 +1318,11 @@
         {
           "ru": {
             "title": "Одно нажатие на место",
-            "body": "После выбора сеанса одно нажатие добавляет место со взрослым тарифом. На выбор 10 мест уходит 10 нажатий. Сценарий с отдельным подтверждением тарифа для каждого места потребовал бы 20. Тариф можно изменить позже для одного билета или всей группы."
+            "body": "После выбора сеанса зритель видит схему зала. На ней можно найти соседние свободные кресла и сразу добавить их в заказ."
           },
           "en": {
             "title": "One tap per seat",
-            "body": "After choosing a showtime, one tap adds a seat at the adult fare. Selecting 10 seats takes 10 taps. A flow that asks viewers to confirm the fare for every seat would take 20. Viewers can adjust the fare later for one ticket or the whole group."
+            "body": "After choosing a showtime, viewers can find adjacent available seats on the seating plan and add them to the order."
           },
           "images": [
             {

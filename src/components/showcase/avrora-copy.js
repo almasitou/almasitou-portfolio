@@ -2,8 +2,6 @@ export const avroraCopy = {
   ru: {
     nav: ['Задача', 'Исследование', 'План выпуска', 'Склад', 'Результат'],
     question: 'Хватит ли сырья на следующий выпуск?',
-    factory: 'Сотрудник проверяет план у линии розлива бытовой химии',
-    credit: 'ИИ-иллюстрация',
     role: 'Моя роль в команде',
     field: 'Наблюдения и интервью на заводе',
     map: 'Как отделы сверяли план',
@@ -39,8 +37,6 @@ export const avroraCopy = {
   en: {
     nav: ['Challenge', 'Research', 'Production plan', 'Inventory', 'Outcome'],
     question: 'Do we have enough material for the next run?',
-    factory: 'A supervisor checks the plan beside a household products filling line',
-    credit: 'AI illustration',
     role: 'My role on the team',
     field: 'Observation and interviews on the factory floor',
     map: 'How teams checked the plan',

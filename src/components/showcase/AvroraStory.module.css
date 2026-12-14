@@ -51,14 +51,6 @@
   border-radius: var(--round);
 }
 .factory img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 25% center; }
-.factory figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 48px 24px 18px;
-  color: white;
-  background: linear-gradient(transparent, #000a);
-  font-size: 14px;
-}
 .map, .columns {
   padding: var(--pad);
   border-radius: var(--round);

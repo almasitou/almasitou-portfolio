@@ -1,0 +1,27 @@
+{
+  "skibo-test": {
+    "src": "/showcase/study-skibo-test.webp",
+    "width": 1080,
+    "height": 1080
+  },
+  "skibo-fit": {
+    "src": "/showcase/study-skibo-fit.webp",
+    "width": 760,
+    "height": 676
+  },
+  "skibo-pending": {
+    "src": "/showcase/study-skibo-pending.webp",
+    "width": 760,
+    "height": 210
+  },
+  "merchant-rows": {
+    "src": "/showcase/study-merchant-rows.webp",
+    "width": 317,
+    "height": 149
+  },
+  "merchant-filter": {
+    "src": "/showcase/study-merchant-filter.webp",
+    "width": 317,
+    "height": 72
+  }
+}
