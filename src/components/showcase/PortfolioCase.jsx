@@ -7,7 +7,10 @@ import CaseProjectFooter from './CaseProjectFooter';
 import CaseStoreLinks from './CaseStoreLinks';
 import { RrsBrief, RrsClosing } from './RrsContext';
 import RrsDish from './RrsDish';
+import { CaseAnalysis, CaseResult } from './CaseAnalysis';
+import { caseAnalysis, caseSummaries } from '@/lib/case-analysis';
 import AvroraStory from './AvroraStory';
+import analysisStyles from './CaseAnalysis.module.css';
 import rrsStyles from './Rrs.module.css';
 import '@/app/showcase-case.css';
 
@@ -152,7 +155,7 @@ export default function PortfolioCase({ lang, project, relatedProjects }) {
     ? [lang === 'ru' ? 'Период работы' : 'Time at RRS', '03.2023 – 01.2026']
     : [t.stage, project.stage];
   return (
-    <main className={isRrs ? `od-case ${rrsStyles.page}` : 'od-case'} lang={isRrs || isAvrora ? lang : undefined} data-project={project.slug}>
+    <main className={isRrs ? `od-case ${rrsStyles.page}` : 'od-case'} lang={lang} data-project={project.slug}>
       <article className="od-case-inner">
         <CaseTopbar lang={lang} slug={project.slug} />
         <header className="od-case-hero">
@@ -184,18 +187,22 @@ export default function PortfolioCase({ lang, project, relatedProjects }) {
 
 function CaseBody({ project, lang, isRrs, t }) {
   const [opening, ...decisions] = project.sections;
+  const study = caseAnalysis[project.slug];
+  const summary = caseSummaries[project.slug];
+  const closing = (study || summary)?.[lang];
   const dish = isRrs && decisions.find(section => section.composition === 'dish');
   return (
     <>
       {isRrs && <RrsBrief project={project} lang={lang} />}
-      <CaseScreens sections={opening ? [opening] : []} lang={lang} opening />
+      {study && <CaseAnalysis study={study} project={project} lang={lang} />}
+      {!study && <CaseScreens sections={opening ? [opening] : []} lang={lang} opening />}
 
-      {!isRrs && (
+      {!isRrs && !study && (
         <>
           <section className="od-case-chapter" id="brief" aria-labelledby="brief-title">
             <h2 className="sr-only" id="brief-title">{t.brief}</h2>
-            <div className="od-case-overview">
-              {[[t.context, project.problem], [t.constraints, project.difficulty], [t.contribution, project.contribution]].map(([label, text]) => (
+            <div className={summary ? analysisStyles.analysis : 'od-case-overview'}>
+              {[[t.context, project.problem], [t.constraints, project.difficulty], ...(!summary ? [[t.contribution, project.contribution]] : [])].map(([label, text]) => (
                 <div className="od-case-copy-card" key={label}><h3>{label}</h3><p><CaseText>{text}</CaseText></p></div>
               ))}
             </div>
@@ -222,7 +229,7 @@ function CaseBody({ project, lang, isRrs, t }) {
           {project.clientSectionTitle || t.decisions}
         </h2>
         {dish && <RrsDish section={dish} lang={lang} />}
-        <CaseScreens sections={decisions.filter(section => section !== dish)} lang={lang} />
+        <CaseScreens sections={study ? project.sections : decisions.filter(section => section !== dish)} lang={lang} />
       </section>
 
       {project.admin && (
@@ -232,7 +239,9 @@ function CaseBody({ project, lang, isRrs, t }) {
         </section>
       )}
 
-      {isRrs ? <RrsClosing lang={lang} project={project} /> : (
+      {isRrs && <RrsClosing lang={lang} project={project} />}
+      {closing && <CaseResult copy={closing} project={project} lang={lang} />}
+      {!isRrs && !closing && (
         <section className="od-case-chapter od-case-outcome od-case-copy-card" id="outcome" aria-labelledby="outcome-title">
           <h2 id="outcome-title">{t.outcome}</h2>
           {project.metrics && (
