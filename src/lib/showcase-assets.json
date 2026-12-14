@@ -615,6 +615,16 @@
     "height": 1350,
     "kind": "artwork"
   },
+  "rrs-soup-options": {
+    "src": "/uploads/chaickout/specify-soup.png",
+    "width": 5765,
+    "height": 3255
+  },
+  "rrs-soup-search": {
+    "src": "/uploads/chaickout/specify-soup-search.png",
+    "width": 5760,
+    "height": 3240
+  },
   "rrs-recognition-exceptions": {
     "src": "/showcase/rrs-recognition-exceptions.webp",
     "width": 4800,
