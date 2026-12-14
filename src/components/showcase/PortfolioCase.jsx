@@ -5,7 +5,10 @@ import CaseText from './CaseText';
 import CaseDevice from './CaseDevice';
 import CaseProjectFooter from './CaseProjectFooter';
 import CaseStoreLinks from './CaseStoreLinks';
-import DashboardPresentation from './DashboardPresentation';
+import { RrsBrief, RrsClosing } from './RrsContext';
+import RrsDish from './RrsDish';
+import AvroraStory from './AvroraStory';
+import rrsStyles from './Rrs.module.css';
 import '@/app/showcase-case.css';
 
 const labels = {
@@ -143,9 +146,13 @@ function renderHeadline(headline) {
 export default function PortfolioCase({ lang, project, relatedProjects }) {
   const t = labels[lang] || labels.en;
   const cover = <CaseCover images={project.cover} slug={project.slug} />;
-  const [opening, ...decisions] = project.sections;
+  const isRrs = project.slug === 'rrs';
+  const isAvrora = project.slug === 'avrora';
+  const detail = isRrs
+    ? [lang === 'ru' ? 'Период работы' : 'Time at RRS', '03.2023 – 01.2026']
+    : [t.stage, project.stage];
   return (
-    <main className="od-case" data-project={project.slug}>
+    <main className={isRrs ? `od-case ${rrsStyles.page}` : 'od-case'} lang={isRrs || isAvrora ? lang : undefined} data-project={project.slug}>
       <article className="od-case-inner">
         <CaseTopbar lang={lang} slug={project.slug} />
         <header className="od-case-hero">
@@ -157,53 +164,75 @@ export default function PortfolioCase({ lang, project, relatedProjects }) {
               <p className="od-case-intro"><CaseText>{project.intro}</CaseText></p>
             </div>
             <dl className="od-case-copy-card od-case-facts">
-              {[[t.role, project.role], [t.audience, project.audience], [t.stage, project.stage]].map(([label, value]) => (
+              {[[t.role, project.role], isRrs ? [t.contribution, project.contribution] : [t.audience, project.audience], detail].map(([label, value]) => (
                 <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
               ))}
             </dl>
           </div>
         </header>
 
-        <CaseScreens sections={opening ? [opening] : []} lang={lang} opening />
-
-        <section className="od-case-chapter" id="brief" aria-labelledby="brief-title">
-          <h2 className="sr-only" id="brief-title">{t.brief}</h2>
-          <div className="od-case-overview">
-            {[[t.context, project.problem], [t.constraints, project.difficulty], [t.contribution, project.contribution]].map(([label, text]) => (
-              <div className="od-case-copy-card" key={label}><h3>{label}</h3><p><CaseText>{text}</CaseText></p></div>
-            ))}
-          </div>
-        </section>
-
-        <section className={`od-case-chapter od-case-approach${project.research?.image ? ' od-case-approach--illustrated' : ''}`} id="approach" aria-labelledby="approach-title">
-          <div className="od-case-copy-card">
-            <h2 id="approach-title">{t.approach}</h2>
-            <div className="od-case-prose">
-              {project.research && <p><CaseText>{project.research.body}</CaseText></p>}
-              <p><CaseText>{project.tradeoff}</CaseText></p>
-            </div>
-          </div>
-          {project.research?.image && (
-            <figure className="od-case-research">
-              <Image {...project.research.image} alt={project.research.alt} sizes="(max-width: 680px) 90vw, 800px" />
-            </figure>
-          )}
-        </section>
-
-        <section className="od-case-chapter" id="decisions" aria-labelledby="decisions-title">
-          <h2 className="sr-only" id="decisions-title">
-            {project.clientSectionTitle || t.decisions}
-          </h2>
-          <CaseScreens sections={decisions} lang={lang} />
-        </section>
-
-        {project.admin && (
-          <section className="od-case-chapter" id="admin-panel" aria-labelledby="admin-panel-title">
-            <h2 className="sr-only" id="admin-panel-title">{project.admin.title}</h2>
-            <CaseScreens sections={project.admin.sections} lang={lang} />
-          </section>
+        {isAvrora ? (
+          <AvroraStory project={project} lang={lang} />
+        ) : (
+          <CaseBody project={project} lang={lang} isRrs={isRrs} t={t} />
         )}
+        <CaseProjectFooter projects={relatedProjects} lang={lang} />
+      </article>
+    </main>
+  );
+}
 
+function CaseBody({ project, lang, isRrs, t }) {
+  const [opening, ...decisions] = project.sections;
+  const dish = isRrs && decisions.find(section => section.composition === 'dish');
+  return (
+    <>
+      {isRrs && <RrsBrief project={project} lang={lang} />}
+      <CaseScreens sections={opening ? [opening] : []} lang={lang} opening />
+
+      {!isRrs && (
+        <>
+          <section className="od-case-chapter" id="brief" aria-labelledby="brief-title">
+            <h2 className="sr-only" id="brief-title">{t.brief}</h2>
+            <div className="od-case-overview">
+              {[[t.context, project.problem], [t.constraints, project.difficulty], [t.contribution, project.contribution]].map(([label, text]) => (
+                <div className="od-case-copy-card" key={label}><h3>{label}</h3><p><CaseText>{text}</CaseText></p></div>
+              ))}
+            </div>
+          </section>
+
+          <section className={`od-case-chapter od-case-approach${project.research?.image ? ' od-case-approach--illustrated' : ''}`} id="approach" aria-labelledby="approach-title">
+            <div className="od-case-copy-card">
+              <h2 id="approach-title">{t.approach}</h2>
+              <div className="od-case-prose">
+                {project.research && <p><CaseText>{project.research.body}</CaseText></p>}
+                <p><CaseText>{project.tradeoff}</CaseText></p>
+              </div>
+            </div>
+            {project.research?.image && (
+              <figure className="od-case-research">
+                <Image {...project.research.image} alt={project.research.alt} sizes="(max-width: 680px) 90vw, 800px" />
+              </figure>
+            )}
+          </section>
+        </>
+      )}
+      <section className="od-case-chapter" id="decisions" aria-labelledby="decisions-title">
+        <h2 className="sr-only" id="decisions-title">
+          {project.clientSectionTitle || t.decisions}
+        </h2>
+        {dish && <RrsDish section={dish} lang={lang} />}
+        <CaseScreens sections={decisions.filter(section => section !== dish)} lang={lang} />
+      </section>
+
+      {project.admin && (
+        <section className="od-case-chapter" id="admin-panel" aria-labelledby="admin-panel-title">
+          <h2 className="sr-only" id="admin-panel-title">{project.admin.title}</h2>
+          <CaseScreens sections={project.admin.sections} lang={lang} />
+        </section>
+      )}
+
+      {isRrs ? <RrsClosing lang={lang} project={project} /> : (
         <section className="od-case-chapter od-case-outcome od-case-copy-card" id="outcome" aria-labelledby="outcome-title">
           <h2 id="outcome-title">{t.outcome}</h2>
           {project.metrics && (
@@ -216,9 +245,8 @@ export default function PortfolioCase({ lang, project, relatedProjects }) {
           <p className="od-case-prose"><CaseText>{project.outcome}</CaseText></p>
           <CaseStoreLinks links={project.storeLinks} />
         </section>
+      )}
 
-        <CaseProjectFooter projects={relatedProjects} lang={lang} />
-      </article>
-    </main>
+    </>
   );
 }
